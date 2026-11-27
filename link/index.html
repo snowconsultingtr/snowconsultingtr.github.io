@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snow Consulting</title>
+<meta name="description" content="Yurt dışı eğitim ve vize danışmanlığı – Snow Consulting">
+<meta name="theme-color" content="#1b2155">
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<script>
+/* ================== DÜZENLENECEK KISIM ==================
+   Sadece tırnak içindeki yazıları / linkleri değiştirin.
+   Bir butonu gizlemek için satırın başına // koyun.      */
+var SLOGAN = "Yurt dışında eğitim, bir adım uzağınızda.";
+var LINKLER = [
+  { ikon:"form", baslik:"Yaz Okulları Bilgi Talep Formu", alt:"Formu doldurun, sizi arayalım",
+    link:"https://tally.so/r/q5VjAO", vurgu:true },
+  { ikon:"wa",   baslik:"WhatsApp'tan yazın", alt:"+90 533 229 33 83",
+    link:"https://wa.me/905332293383?text=Merhaba%2C%20bilgi%20almak%20istiyorum." },
+  { ikon:"ig",   baslik:"Instagram", alt:"@snow.consulting_",
+    link:"https://instagram.com/snow.consulting_" },
+  { ikon:"in",   baslik:"LinkedIn", alt:"Snow Consulting",
+    link:"https://www.linkedin.com/company/snowconsulting34/" },
+  { ikon:"web",  baslik:"Web sitemiz", alt:"snowconsulting.com",
+    link:"https://snowconsulting.com" }
+];
+/* ======================================================= */
+</script>
+<style>
+:root{--lac:#1b2155;--mavi:#3446a6;--acik:#4fc3e6}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:var(--lac);color:#fff;font-family:"Source Sans 3",system-ui,sans-serif;
+  background-image:radial-gradient(120% 60% at 50% -10%,#3446a6 0%,transparent 60%),radial-gradient(80% 40% at 100% 100%,rgba(79,195,230,.18),transparent 70%)}
+main{max-width:460px;margin:0 auto;padding:48px 16px 32px;display:flex;flex-direction:column;align-items:center}
+.logo{width:230px;max-width:70%;height:auto}
+.cizgi{width:40px;height:2px;background:var(--acik);margin:22px 0 16px}
+h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:27px;line-height:1.2;text-align:center}
+.hiz{margin-top:10px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;text-align:center}
+ul{list-style:none;padding:0;width:100%;margin-top:30px;display:grid;gap:12px}
+a.btn{display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:14px;text-decoration:none;color:#fff;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);transition:transform .15s,background .15s}
+a.btn:active,a.btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.13)}
+a.btn.vurgu{background:#fff;color:var(--lac);border-color:#fff}
+a.btn.vurgu .alt{color:var(--mavi);opacity:1}
+.ik{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(79,195,230,.16)}
+.vurgu .ik{background:var(--lac)}
+.ik svg{width:21px;height:21px;fill:none;stroke:var(--acik);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.metin{flex:1;min-width:0}
+.bas{display:block;font-weight:600;font-size:17px}
+.alt{display:block;font-size:14px;opacity:.7;margin-top:1px}
+.ok{opacity:.5;font-size:20px}
+footer{margin-top:36px;font-size:13px;opacity:.5;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.png" alt="Snow Consulting">
+  <div class="cizgi"></div>
+  <h1 id="slogan"></h1>
+  <p class="hiz">Eğitim · Vize · Konaklama &amp; Transfer</p>
+  <ul id="liste"></ul>
+  <footer>© Snow Consulting</footer>
+</main>
+<script>
+var IK={
+ form:'<path d="M8 3h8l4 4v14H4V3h4"/><path d="M8 11h8M8 15h8M8 7h4"/>',
+ wa:'<path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8a5 5 0 0 1-2.7-2.7l.8-1-1-2z"/>',
+ ig:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/>',
+ in:'<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.5 1-2.5 2.3-2.5s2.2.9 2.2 2.5V16"/>',
+ web:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/>'
+};
+document.getElementById('slogan').textContent=SLOGAN;
+var ul=document.getElementById('liste');
+LINKLER.forEach(function(l){
+  var li=document.createElement('li'),a=document.createElement('a');
+  a.className='btn'+(l.vurgu?' vurgu':'');a.href=l.link;a.target='_blank';a.rel='noopener';
+  a.innerHTML='<span class="ik"><svg viewBox="0 0 24 24">'+(IK[l.ikon]||IK.web)+'</svg></span><span class="metin"><span class="bas"></span><span class="alt"></span></span><span class="ok">›</span>';
+  a.querySelector('.bas').textContent=l.baslik;a.querySelector('.alt').textContent=l.alt||'';
+  li.appendChild(a);ul.appendChild(li);
+});
+</script>
+</body>
+</html>
